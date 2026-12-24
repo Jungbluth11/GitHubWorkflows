@@ -1,0 +1,76 @@
+name: Build and release VSIX
+
+on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - ".github/**"
+      - "**/*.md"
+      - "**/*.gitignore"
+      - "**/*.gitattributes"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build and test solution
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vsPath = & $vswhere -latest -products '*' -version '[18.0,19.0)' -requires Microsoft.VisualStudio.Component.VSSDK -property installationPath
+          if (-not $vsPath) {
+              throw 'Visual Studio 2026 with the Visual Studio SDK was not found.'
+          }
+          $msbuild = Join-Path $vsPath 'MSBuild\Current\Bin\MSBuild.exe'
+          & $msbuild GitHubWorkflows.sln /restore /p:Configuration=Release "/p:VsInstallRoot=$vsPath" /p:UseSharedCompilation=false /v:minimal /nologo
+          if ($LASTEXITCODE -ne 0) {
+              exit $LASTEXITCODE
+          }
+          $vstest = Join-Path $vsPath 'Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe'
+          $testOutput = 'GitHubWorkflows.Tests/bin/Release/net48'
+          & $vstest "$testOutput/GitHubWorkflows.Tests.dll" "/TestAdapterPath:$testOutput" /Platform:x64
+          if ($LASTEXITCODE -ne 0) {
+              exit $LASTEXITCODE
+          }
+
+      - name: Upload VSIX package
+        uses: actions/upload-artifact@v7
+        with:
+          name: GitHubWorkflows
+          path: GitHubWorkflows/bin/Release/GitHubWorkflows.vsix
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout publishing metadata
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download VSIX package
+        uses: actions/download-artifact@v8
+        with:
+          name: GitHubWorkflows
+          path: dist
+
+      - name: Publish to Visual Studio Marketplace
+        uses: madskristensen/publish-marketplace@v2
+        with:
+          extension-file: dist/GitHubWorkflows.vsix
+          publish-manifest-file: vs-publish.json
+          oidc: true

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Add" xml:space="preserve"><value>追加</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Create" xml:space="preserve"><value>作成</value></data>
+  <data name="Import" xml:space="preserve"><value>YAML のインポート...</value></data>
+  <data name="Remove" xml:space="preserve"><value>削除</value></data>
+  <data name="Save" xml:space="preserve"><value>保存</value></data>
+  <data name="AddWorkflowTitle" xml:space="preserve"><value>GitHub ワークフローの追加</value></data>
+  <data name="OpenRepository" xml:space="preserve"><value>GitHub リポジトリを開く</value></data>
+  <data name="TemplatesTitle" xml:space="preserve"><value>GitHub ワークフロー テンプレート</value></data>
+  <data name="ExtensionTitle" xml:space="preserve"><value>GitHub ワークフロー</value></data>
+  <data name="WorkflowTemplate" xml:space="preserve"><value>ワークフロー テンプレート</value></data>
+  <data name="TemplateName" xml:space="preserve"><value>テンプレート名</value></data>
+  <data name="WorkflowFileName" xml:space="preserve"><value>ワークフロー ファイル名</value></data>
+  <data name="YamlHelp" xml:space="preserve"><value>YAML テンプレート (動的な値には{{parameter_name}} を使用)</value></data>
+  <data name="YamlFiles" xml:space="preserve"><value>YAML ファイル</value></data>
+  <data name="RequiredParameters" xml:space="preserve"><value>すべてのテンプレート パラメーターに値を入力してください。</value></data>
+  <data name="NewWorkflow" xml:space="preserve"><value>新しいワークフロー</value></data>
+  <data name="GenericError" xml:space="preserve"><value>エラーが発生しました。</value></data>
+  <data name="OpenSolution" xml:space="preserve"><value>まず保存されたソリューションを開いてください。</value></data>
+  <data name="OriginNotGitHub" xml:space="preserve"><value>リモート origin は GitHub リポジトリではありません。</value></data>
+  <data name="InvalidRepositoryPath" xml:space="preserve"><value>GitHub リポジトリのパスが無効です。</value></data>
+  <data name="GitTimeout" xml:space="preserve"><value>Git が 5 秒以内に応答しませんでした。</value></data>
+  <data name="TemplateRequired" xml:space="preserve"><value>各テンプレートには名前と YAML の内容が必要です。</value></data>
+  <data name="UniqueTemplateNames" xml:space="preserve"><value>テンプレート名は一意である必要があります。</value></data>
+  <data name="InvalidWorkflowFileName" xml:space="preserve"><value>ワークフロー ファイル名は .yml または .yaml の単純なファイル名である必要があります。</value></data>
+  <data name="UnresolvedParameter" xml:space="preserve"><value>テンプレートに未解決のパラメーターが含まれています。</value></data>
+  <data name="WorkflowAlreadyExists" xml:space="preserve"><value>ワークフローは既に存在します: {0}</value></data>
+  <data name="ParameterDefaults" xml:space="preserve"><value>パラメーターの既定値</value></data>
+  <data name="DefaultsHelp" xml:space="preserve"><value>固定値を入力するか、変数を選択してください。変数とファイル名を組み合わせることができます。プロジェクト変数は選択されたプロジェクトを参照します。プロジェクトとソリューションのパスはリポジトリからの相対パスです。</value></data>
+  <data name="Parameter" xml:space="preserve"><value>パラメーター</value></data>
+  <data name="DefaultValue" xml:space="preserve"><value>既定値</value></data>
+  <data name="NoParameters" xml:space="preserve"><value>パラメーターが読み込まれていません。YAML テンプレートの編集後に［パラメーターの生成］を選択してください。</value></data>
+  <data name="GenerateParameters" xml:space="preserve"><value>パラメーターの生成</value></data>
+  <data name="GenerateParametersHelp" xml:space="preserve"><value>YAML テンプレートの編集後に［パラメーターの生成］を選択してください。</value></data>
+</root>

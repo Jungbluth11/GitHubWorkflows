@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageLanguagePackManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <DisplayName>GitHub Workflows</DisplayName>
+    <Description>使用可编辑的模板创建 GitHub Actions 工作流，并从解决方案资源管理器打开存储库。</Description>
+  </Metadata>
+</PackageLanguagePackManifest>

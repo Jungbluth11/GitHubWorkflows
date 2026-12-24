@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Add" xml:space="preserve"><value>Agregar</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Create" xml:space="preserve"><value>Crear</value></data>
+  <data name="Import" xml:space="preserve"><value>Importar YAML...</value></data>
+  <data name="Remove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="AddWorkflowTitle" xml:space="preserve"><value>Agregar flujo de trabajo de GitHub</value></data>
+  <data name="OpenRepository" xml:space="preserve"><value>Abrir repositorio de GitHub</value></data>
+  <data name="TemplatesTitle" xml:space="preserve"><value>Plantillas de flujos de trabajo de GitHub</value></data>
+  <data name="ExtensionTitle" xml:space="preserve"><value>Flujos de trabajo de GitHub</value></data>
+  <data name="WorkflowTemplate" xml:space="preserve"><value>Plantilla de flujo de trabajo</value></data>
+  <data name="TemplateName" xml:space="preserve"><value>Nombre de la plantilla</value></data>
+  <data name="WorkflowFileName" xml:space="preserve"><value>Nombre del archivo de flujo de trabajo</value></data>
+  <data name="YamlHelp" xml:space="preserve"><value>Plantilla YAML (usa {{parameter_name}} para valores dinámicos)</value></data>
+  <data name="YamlFiles" xml:space="preserve"><value>Archivos YAML</value></data>
+  <data name="RequiredParameters" xml:space="preserve"><value>Introduce un valor para cada parámetro de la plantilla.</value></data>
+  <data name="NewWorkflow" xml:space="preserve"><value>Nuevo flujo de trabajo</value></data>
+  <data name="GenericError" xml:space="preserve"><value>Se ha producido un error.</value></data>
+  <data name="OpenSolution" xml:space="preserve"><value>Abre primero una solución guardada.</value></data>
+  <data name="OriginNotGitHub" xml:space="preserve"><value>El repositorio remoto origin no es un repositorio de GitHub.</value></data>
+  <data name="InvalidRepositoryPath" xml:space="preserve"><value>La ruta del repositorio de GitHub no es válida.</value></data>
+  <data name="GitTimeout" xml:space="preserve"><value>Git no ha respondido en cinco segundos.</value></data>
+  <data name="TemplateRequired" xml:space="preserve"><value>Cada plantilla requiere un nombre y contenido YAML.</value></data>
+  <data name="UniqueTemplateNames" xml:space="preserve"><value>Los nombres de las plantillas deben ser únicos.</value></data>
+  <data name="InvalidWorkflowFileName" xml:space="preserve"><value>El nombre del archivo de flujo de trabajo debe ser un nombre simple con extensión .yml o .yaml.</value></data>
+  <data name="UnresolvedParameter" xml:space="preserve"><value>La plantilla contiene un parámetro sin resolver.</value></data>
+  <data name="WorkflowAlreadyExists" xml:space="preserve"><value>El flujo de trabajo ya existe: {0}</value></data>
+  <data name="ParameterDefaults" xml:space="preserve"><value>Valores predeterminados de parámetros</value></data>
+  <data name="DefaultsHelp" xml:space="preserve"><value>Introduce un valor fijo o selecciona una variable. Puedes combinar variables con nombres de archivos. Las variables del proyecto se refieren al proyecto seleccionado. Las rutas del proyecto y la solución son relativas al repositorio.</value></data>
+  <data name="Parameter" xml:space="preserve"><value>Parámetro</value></data>
+  <data name="DefaultValue" xml:space="preserve"><value>Valor predeterminado</value></data>
+  <data name="NoParameters" xml:space="preserve"><value>No hay parámetros cargados. Selecciona Generar parámetros tras editar la plantilla YAML.</value></data>
+  <data name="GenerateParameters" xml:space="preserve"><value>Generar parámetros</value></data>
+  <data name="GenerateParametersHelp" xml:space="preserve"><value>Selecciona Generar parámetros después de editar la plantilla YAML.</value></data>
+</root>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Create" xml:space="preserve"><value>Создать</value></data>
+  <data name="Import" xml:space="preserve"><value>Импорт YAML...</value></data>
+  <data name="Remove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="AddWorkflowTitle" xml:space="preserve"><value>Добавить рабочий процесс GitHub</value></data>
+  <data name="OpenRepository" xml:space="preserve"><value>Открыть репозиторий GitHub</value></data>
+  <data name="TemplatesTitle" xml:space="preserve"><value>Шаблоны рабочих процессов GitHub</value></data>
+  <data name="ExtensionTitle" xml:space="preserve"><value>Рабочие процессы GitHub</value></data>
+  <data name="WorkflowTemplate" xml:space="preserve"><value>Шаблон рабочего процесса</value></data>
+  <data name="TemplateName" xml:space="preserve"><value>Имя шаблона</value></data>
+  <data name="WorkflowFileName" xml:space="preserve"><value>Имя файла рабочего процесса</value></data>
+  <data name="YamlHelp" xml:space="preserve"><value>Шаблон YAML (используйте {{parameter_name}} для динамических значений)</value></data>
+  <data name="YamlFiles" xml:space="preserve"><value>Файлы YAML</value></data>
+  <data name="RequiredParameters" xml:space="preserve"><value>Введите значение для каждого параметра шаблона.</value></data>
+  <data name="NewWorkflow" xml:space="preserve"><value>Новый рабочий процесс</value></data>
+  <data name="GenericError" xml:space="preserve"><value>Произошла ошибка.</value></data>
+  <data name="OpenSolution" xml:space="preserve"><value>Сначала откройте сохранённое решение.</value></data>
+  <data name="OriginNotGitHub" xml:space="preserve"><value>Удалённый репозиторий origin не является репозиторием GitHub.</value></data>
+  <data name="InvalidRepositoryPath" xml:space="preserve"><value>Недопустимый путь к репозиторию GitHub.</value></data>
+  <data name="GitTimeout" xml:space="preserve"><value>Git не ответил в течение пяти секунд.</value></data>
+  <data name="TemplateRequired" xml:space="preserve"><value>Для каждого шаблона требуются имя и содержимое YAML.</value></data>
+  <data name="UniqueTemplateNames" xml:space="preserve"><value>Имена шаблонов должны быть уникальными.</value></data>
+  <data name="InvalidWorkflowFileName" xml:space="preserve"><value>Имя файла рабочего процесса должно быть простым именем с расширением .yml или .yaml.</value></data>
+  <data name="UnresolvedParameter" xml:space="preserve"><value>Шаблон содержит неразрешённый параметр.</value></data>
+  <data name="WorkflowAlreadyExists" xml:space="preserve"><value>Рабочий процесс уже существует: {0}</value></data>
+  <data name="ParameterDefaults" xml:space="preserve"><value>Значения параметров по умолчанию</value></data>
+  <data name="DefaultsHelp" xml:space="preserve"><value>Введите фиксированное значение или выберите переменную. Переменные можно сочетать с именами файлов. Переменные проекта относятся к выбранному проекту. Пути проекта и решения задаются относительно репозитория.</value></data>
+  <data name="Parameter" xml:space="preserve"><value>Параметр</value></data>
+  <data name="DefaultValue" xml:space="preserve"><value>Значение по умолчанию</value></data>
+  <data name="NoParameters" xml:space="preserve"><value>Параметры не загружены. После изменения шаблона YAML выберите «Создать параметры».</value></data>
+  <data name="GenerateParameters" xml:space="preserve"><value>Создать параметры</value></data>
+  <data name="GenerateParametersHelp" xml:space="preserve"><value>После изменения шаблона YAML выберите «Создать параметры».</value></data>
+</root>

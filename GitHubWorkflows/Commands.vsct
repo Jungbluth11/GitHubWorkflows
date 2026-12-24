@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Commands package="guidPackage">
+    <Groups>
+      <Group guid="guidCommands" id="SolutionGroup" priority="0x0601">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_SOLNNODE" />
+      </Group>
+      <Group guid="guidCommands" id="ToolsGroup" priority="0x0800">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="guidCommands" id="AddWorkflow" priority="0x0100" type="Button">
+        <Parent guid="guidCommands" id="SolutionGroup" />
+        <Icon guid="guidWorkflowImages" id="WorkflowIcon" />
+        <CommandFlag>IconChanges</CommandFlag>
+        <CommandFlag>TextChanges</CommandFlag>
+        <Strings><ButtonText>Add GitHub Workflow...</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCommands" id="OpenRepository" priority="0x0200" type="Button">
+        <Parent guid="guidCommands" id="SolutionGroup" />
+        <Icon guid="guidWorkflowImages" id="WorkflowIcon" />
+        <CommandFlag>IconChanges</CommandFlag>
+        <CommandFlag>TextChanges</CommandFlag>
+        <Strings><ButtonText>Open GitHub Repository</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCommands" id="Settings" priority="0x0100" type="Button">
+        <Parent guid="guidCommands" id="ToolsGroup" />
+        <Icon guid="guidWorkflowImages" id="WorkflowIcon" />
+        <CommandFlag>DefaultInvisible</CommandFlag>
+        <CommandFlag>DynamicVisibility</CommandFlag>
+        <CommandFlag>DontCache</CommandFlag>
+        <CommandFlag>IconChanges</CommandFlag>
+        <CommandFlag>TextChanges</CommandFlag>
+        <Strings><ButtonText>GitHub Workflow Templates...</ButtonText></Strings>
+      </Button>
+    </Buttons>
+    <Bitmaps>
+      <Bitmap guid="guidWorkflowImages" href="Resources\menu-icon.theme-light.png" usedList="WorkflowIcon" />
+    </Bitmaps>
+  </Commands>
+  <CommandPlacements>
+    <CommandPlacement guid="guidCommands" id="SolutionGroup" priority="0x0601">
+      <Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_PROJNODE" />
+    </CommandPlacement>
+  </CommandPlacements>
+  <Symbols>
+    <GuidSymbol name="guidWorkflowImages" value="{9AC6C637-8723-4EBC-BCFC-7228A8660E51}">
+      <IDSymbol name="WorkflowIcon" value="1" />
+    </GuidSymbol>
+    <GuidSymbol name="guidPackage" value="{7C7A09B5-ABD5-4600-933D-525C0215B71F}" />
+    <GuidSymbol name="guidCommands" value="{C4F1CFD8-D2CE-4F47-B135-2C479AEAB513}">
+      <IDSymbol name="SolutionGroup" value="0x1020" />
+      <IDSymbol name="ToolsGroup" value="0x1021" />
+      <IDSymbol name="AddWorkflow" value="0x0100" />
+      <IDSymbol name="OpenRepository" value="0x0101" />
+      <IDSymbol name="Settings" value="0x0102" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

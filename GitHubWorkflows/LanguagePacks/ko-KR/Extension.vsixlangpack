@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageLanguagePackManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <DisplayName>GitHub Workflows</DisplayName>
+    <Description>편집 가능한 템플릿으로 GitHub Actions 워크플로를 만들고 솔루션 탐색기에서 리포지토리를 엽니다.</Description>
+  </Metadata>
+</PackageLanguagePackManifest>

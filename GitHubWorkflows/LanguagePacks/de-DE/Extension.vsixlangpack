@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageLanguagePackManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <DisplayName>GitHub Workflows</DisplayName>
+    <Description>Erstelle GitHub-Actions-Workflows aus bearbeitbaren Vorlagen und öffne Repositorys über den Projektmappen-Explorer.</Description>
+  </Metadata>
+</PackageLanguagePackManifest>

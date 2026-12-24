@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageLanguagePackManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <DisplayName>GitHub Workflows</DisplayName>
+    <Description>Crie fluxos de trabalho do GitHub Actions com modelos editáveis e abra repositórios pelo Gerenciador de Soluções.</Description>
+  </Metadata>
+</PackageLanguagePackManifest>

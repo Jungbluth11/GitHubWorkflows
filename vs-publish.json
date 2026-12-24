@@ -1,0 +1,10 @@
+{
+  "identity": {
+    "internalName": "GitHubWorkflows"
+  },
+  "publisher": "Jungbluth11",
+  "categories": ["Build", "Source Control"],
+  "overview": "README.md",
+  "priceCategory": "free",
+  "private": false
+}
