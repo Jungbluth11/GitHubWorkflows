@@ -11,18 +11,18 @@ public sealed class ParameterDefaultsEditorTests
     [Test]
     public void LoadingTemplateDiscardsPreviousParameters()
     {
-        using ParameterDefaultsEditor editor = new(new UiStrings(1033));
+        using ParameterDefaultsEditor editor = new(new(1033));
+
         editor.LoadTemplate(new()
         {
-            Content = "name: {{first}}",
-            ParameterDefaults = new() {new() {Name = "first", Value = "first value"}}
+            Content = "name: {{first}}", ParameterDefaults = [new() {Name = "first", Value = "first value"}]
         });
 
         editor.UpdateParameters("name: {{edited}}");
+
         editor.LoadTemplate(new()
         {
-            Content = "name: {{second}}",
-            ParameterDefaults = new() {new() {Name = "second", Value = "second value"}}
+            Content = "name: {{second}}", ParameterDefaults = [new() {Name = "second", Value = "second value"}]
         });
 
         Assert.That(editor.Values.Select(value => value.Name), Is.EqualTo(new[] {"second"}));
@@ -33,16 +33,16 @@ public sealed class ParameterDefaultsEditorTests
     public void UpdatingParametersPreservesConfiguredDefaults()
     {
         string original = "name: {{first}}\nvalue: {{second}}";
-        using ParameterDefaultsEditor editor = new(new UiStrings(1033));
+        using ParameterDefaultsEditor editor = new(new(1033));
 
         editor.LoadTemplate(new()
         {
             Content = original,
-            ParameterDefaults = new()
-            {
+            ParameterDefaults =
+            [
                 new() {Name = "first", Value = "${projectName}"},
                 new() {Name = "second", Value = "custom value"}
-            }
+            ]
         });
 
         editor.UpdateParameters("name: {{first}");

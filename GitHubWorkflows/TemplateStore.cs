@@ -8,49 +8,40 @@ using System.Xml.Serialization;
 
 namespace GitHubWorkflows;
 
-public sealed class WorkflowTemplate
-{
-    public string Content { get; set; }
-    public string FileName { get; set; }
-    public string Name { get; set; }
-    public List<WorkflowParameterDefault> ParameterDefaults { get; set; } = new();
-}
-
-public sealed class WorkflowParameterDefault
-{
-    public string Name { get; set; }
-    public string Value { get; set; }
-}
-
 internal static class TemplateStore
 {
     internal const string ParameterPattern = @"(?<!\$)\{\{([a-zA-Z_][a-zA-Z0-9_]*)\}\}";
     private const string VariablePattern = @"\$\{([a-zA-Z_][a-zA-Z0-9_]*)\}";
 
+    private static readonly XmlSerializer Serializer = new(typeof(List<WorkflowTemplate>));
+
     private static readonly string SettingsPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GitHubWorkflows", "templates.xml");
 
-    private static readonly XmlSerializer Serializer = new(typeof(List<WorkflowTemplate>));
-
-    internal static string[] GetParameters(string content) => Regex.Matches(content ?? "", ParameterPattern)
-        .Cast<Match>().Select(match => match.Groups[1].Value).Distinct().ToArray();
+    internal static string[] GetParameters(string content)
+    {
+        return Regex.Matches(content ?? "", ParameterPattern)
+            .Cast<Match>().Select(match => match.Groups[1].Value).Distinct().ToArray();
+    }
 
     internal static List<WorkflowTemplate> Load()
     {
         if (!File.Exists(SettingsPath))
         {
-            return new();
+            return [];
         }
 
         using FileStream stream = File.OpenRead(SettingsPath);
 
-        return (List<WorkflowTemplate>) Serializer.Deserialize(stream);
+        return (List<WorkflowTemplate>)Serializer.Deserialize(stream);
     }
 
-    internal static string ResolveDefault(WorkflowTemplate template, string parameter, IReadOnlyDictionary<string, string> context)
+    internal static string ResolveDefault(WorkflowTemplate template, string parameter,
+        IReadOnlyDictionary<string, string> context)
     {
         string expression = template.ParameterDefaults?.FirstOrDefault(value => value.Name == parameter)?.Value ?? "";
         bool unresolved = false;
+
         string result = Regex.Replace(expression, VariablePattern, match =>
         {
             if (context.TryGetValue(match.Groups[1].Value, out string value) && !string.IsNullOrEmpty(value))
@@ -116,13 +107,15 @@ internal static class TemplateStore
         if (string.IsNullOrWhiteSpace(template.FileName) ||
             !Regex.IsMatch(template.FileName, @"^[A-Za-z0-9][A-Za-z0-9_.-]*\.ya?ml$", RegexOptions.IgnoreCase))
         {
-            throw new WorkflowException("InvalidWorkflowFileName", "The workflow file name must be a simple .yml or .yaml file name.");
+            throw new WorkflowException("InvalidWorkflowFileName",
+                "The workflow file name must be a simple .yml or .yaml file name.");
         }
     }
 
     internal static string Write(string root, WorkflowTemplate template, Dictionary<string, string> values)
     {
         Validate(template);
+
         string yaml = Regex.Replace(template.Content, ParameterPattern, match =>
         {
             string key = match.Groups[1].Value;
@@ -131,6 +124,7 @@ internal static class TemplateStore
                 ? value
                 : match.Value;
         });
+
         if (Regex.IsMatch(yaml, ParameterPattern))
         {
             throw new WorkflowException("UnresolvedParameter", "The template contains an unresolved parameter.");
@@ -163,4 +157,3 @@ internal static class TemplateStore
         return path;
     }
 }
-

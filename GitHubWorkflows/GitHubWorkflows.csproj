@@ -96,6 +96,8 @@
     <Compile Include="UiStrings.cs" />
     <Compile Include="WorkflowContext.cs" />
     <Compile Include="WorkflowException.cs" />
+    <Compile Include="WorkflowParameterDefault.cs" />
+    <Compile Include="WorkflowTemplate.cs" />
     <None Include="source.extension.vsixmanifest" />
     <EmbeddedResource Include="Resources\menu-icon.theme-light.png" />
     <EmbeddedResource Include="Resources\menu-icon.theme-dark.png" />

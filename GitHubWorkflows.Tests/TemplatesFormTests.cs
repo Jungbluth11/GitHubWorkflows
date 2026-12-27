@@ -13,12 +13,9 @@ public sealed class TemplatesFormTests
     [Test]
     public void EditingYamlDoesNotSubmitDialogOrRegenerateParameters()
     {
-        List<WorkflowTemplate> templates = new()
-        {
-            new() { Name = "Build", FileName = "main.yml", Content = "name: {{original}}" }
-        };
+        List<WorkflowTemplate> templates = new() {new() {Name = "Build", FileName = "main.yml", Content = "name: {{original}}"}};
 
-        using TemplatesForm form = new(templates, new UiStrings(1033));
+        using TemplatesForm form = new(templates, new(1033));
         TextBox yaml = GetControls(form).OfType<TextBox>().Single(box => box.Multiline);
         ParameterDefaultsEditor editor = GetControls(form).OfType<ParameterDefaultsEditor>().Single();
         yaml.Text = "name: {{changed}}\r\n";

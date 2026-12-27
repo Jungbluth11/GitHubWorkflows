@@ -7,7 +7,10 @@ namespace GitHubWorkflows;
 internal static class WorkflowContext
 {
     internal static readonly string[] VariableNames =
-        {"projectName", "projectPath", "projectDirectory", "solutionName", "solutionPath", "solutionDirectory", "repositoryName"};
+    {
+        "projectName", "projectPath", "projectDirectory", "solutionName", "solutionPath", "solutionDirectory",
+        "repositoryName"
+    };
 
     internal static Dictionary<string, string> Create(string repositoryRoot, string projectPath, string solutionPath)
     {

@@ -6,6 +6,7 @@
     <Description xml:space="preserve">Create GitHub Actions workflows from editable templates and open repositories from Solution Explorer.</Description>
     <MoreInfo>https://github.com/Jungbluth11/GitHubWorkflows</MoreInfo>
     <Icon>Resources/marketplace-icon.png</Icon>
+    <Tags>actions devops dotnet github workflow</Tags>
   </Metadata>
   <Installation>
     <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.12,19.0)">

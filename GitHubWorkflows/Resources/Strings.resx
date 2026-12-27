@@ -1,41 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Add" xml:space="preserve"><value>Add</value></data>
-  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Create" xml:space="preserve"><value>Create</value></data>
-  <data name="Import" xml:space="preserve"><value>Import YAML...</value></data>
-  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
-  <data name="Save" xml:space="preserve"><value>Save</value></data>
-  <data name="AddWorkflowTitle" xml:space="preserve"><value>Add GitHub Workflow</value></data>
-  <data name="OpenRepository" xml:space="preserve"><value>Open GitHub Repository</value></data>
-  <data name="TemplatesTitle" xml:space="preserve"><value>GitHub Workflow Templates</value></data>
-  <data name="ExtensionTitle" xml:space="preserve"><value>GitHub Workflows</value></data>
-  <data name="WorkflowTemplate" xml:space="preserve"><value>Workflow template</value></data>
-  <data name="TemplateName" xml:space="preserve"><value>Template name</value></data>
-  <data name="WorkflowFileName" xml:space="preserve"><value>Workflow file name</value></data>
-  <data name="YamlHelp" xml:space="preserve"><value>YAML template (use {{parameter_name}} for dynamic values)</value></data>
-  <data name="YamlFiles" xml:space="preserve"><value>YAML files</value></data>
-  <data name="RequiredParameters" xml:space="preserve"><value>Enter a value for every template parameter.</value></data>
-  <data name="NewWorkflow" xml:space="preserve"><value>New workflow</value></data>
-  <data name="GenericError" xml:space="preserve"><value>An error occurred.</value></data>
-  <data name="OpenSolution" xml:space="preserve"><value>Open a saved solution first.</value></data>
-  <data name="OriginNotGitHub" xml:space="preserve"><value>The origin remote is not a GitHub repository.</value></data>
-  <data name="InvalidRepositoryPath" xml:space="preserve"><value>The GitHub repository path is invalid.</value></data>
-  <data name="GitTimeout" xml:space="preserve"><value>Git did not respond within five seconds.</value></data>
-  <data name="TemplateRequired" xml:space="preserve"><value>Every template requires a name and YAML content.</value></data>
-  <data name="UniqueTemplateNames" xml:space="preserve"><value>Template names must be unique.</value></data>
-  <data name="InvalidWorkflowFileName" xml:space="preserve"><value>The workflow file name must be a simple .yml or .yaml file name.</value></data>
-  <data name="UnresolvedParameter" xml:space="preserve"><value>The template contains an unresolved parameter.</value></data>
-  <data name="WorkflowAlreadyExists" xml:space="preserve"><value>The workflow already exists: {0}</value></data>
-  <data name="ParameterDefaults" xml:space="preserve"><value>Parameter defaults</value></data>
-  <data name="DefaultsHelp" xml:space="preserve"><value>Enter a fixed value or select a variable. You can combine variables with file names. Project variables refer to the selected project; project and solution paths are relative to the repository.</value></data>
-  <data name="Parameter" xml:space="preserve"><value>Parameter</value></data>
-  <data name="DefaultValue" xml:space="preserve"><value>Default value</value></data>
-  <data name="NoParameters" xml:space="preserve"><value>No parameters loaded. Select Generate parameters after editing the YAML template.</value></data>
-  <data name="GenerateParameters" xml:space="preserve"><value>Generate parameters</value></data>
-  <data name="GenerateParametersHelp" xml:space="preserve"><value>Select Generate parameters after editing the YAML template.</value></data>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Add" xml:space="preserve"><value>Add</value></data>
+	<data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+	<data name="Create" xml:space="preserve"><value>Create</value></data>
+	<data name="Import" xml:space="preserve"><value>Import YAML...</value></data>
+	<data name="Remove" xml:space="preserve"><value>Remove</value></data>
+	<data name="Save" xml:space="preserve"><value>Save</value></data>
+	<data name="AddWorkflowTitle" xml:space="preserve"><value>Add GitHub Workflow</value></data>
+	<data name="OpenRepository" xml:space="preserve"><value>Open GitHub Repository</value></data>
+	<data name="TemplatesTitle" xml:space="preserve"><value>GitHub Workflow Templates</value></data>
+	<data name="ExtensionTitle" xml:space="preserve"><value>GitHub Workflows</value></data>
+	<data name="WorkflowTemplate" xml:space="preserve"><value>Workflow template</value></data>
+	<data name="TemplateName" xml:space="preserve"><value>Template name</value></data>
+	<data name="WorkflowFileName" xml:space="preserve"><value>Workflow file name</value></data>
+	<data name="YamlHelp" xml:space="preserve"><value>YAML template (use {{parameter_name}} for dynamic values)</value></data>
+	<data name="YamlFiles" xml:space="preserve"><value>YAML files</value></data>
+	<data name="RequiredParameters" xml:space="preserve"><value>Enter a value for every template parameter.</value></data>
+	<data name="NewWorkflow" xml:space="preserve"><value>New workflow</value></data>
+	<data name="GenericError" xml:space="preserve"><value>An error occurred.</value></data>
+	<data name="OpenSolution" xml:space="preserve"><value>Open a saved solution first.</value></data>
+	<data name="OriginNotGitHub" xml:space="preserve"><value>The origin remote is not a GitHub repository.</value></data>
+	<data name="InvalidRepositoryPath" xml:space="preserve"><value>The GitHub repository path is invalid.</value></data>
+	<data name="GitTimeout" xml:space="preserve"><value>Git did not respond within five seconds.</value></data>
+	<data name="TemplateRequired" xml:space="preserve"><value>Every template requires a name and YAML content.</value></data>
+	<data name="UniqueTemplateNames" xml:space="preserve"><value>Template names must be unique.</value></data>
+	<data name="InvalidWorkflowFileName" xml:space="preserve"><value>The workflow file name must be a simple .yml or .yaml file name.</value></data>
+	<data name="UnresolvedParameter" xml:space="preserve"><value>The template contains an unresolved parameter.</value></data>
+	<data name="WorkflowAlreadyExists" xml:space="preserve"><value>The workflow already exists: {0}</value></data>
+	<data name="ParameterDefaults" xml:space="preserve"><value>Parameter defaults</value></data>
+	<data name="DefaultsHelp" xml:space="preserve"><value>Enter a fixed value or select a variable. You can combine variables with file names. Project variables refer to the selected project; project and solution paths are relative to the repository.</value></data>
+	<data name="Parameter" xml:space="preserve"><value>Parameter</value></data>
+	<data name="DefaultValue" xml:space="preserve"><value>Default value</value></data>
+	<data name="NoParameters" xml:space="preserve"><value>No parameters loaded. Select Generate parameters after editing the YAML template.</value></data>
+	<data name="GenerateParameters" xml:space="preserve"><value>Generate parameters</value></data>
+	<data name="GenerateParametersHelp" xml:space="preserve"><value>Select Generate parameters after editing the YAML template.</value></data>
 </root>

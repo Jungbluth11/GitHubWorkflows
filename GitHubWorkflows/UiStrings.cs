@@ -10,7 +10,8 @@ internal sealed class UiStrings
 
     private readonly CultureInfo culture;
 
-    internal string this[string name] => Resources.GetString(name, culture) ?? throw new InvalidOperationException("Missing UI resource: " + name);
+    internal string this[string name] => Resources.GetString(name, culture) ??
+                                         throw new InvalidOperationException("Missing UI resource: " + name);
 
     internal UiStrings(int localeId)
     {
@@ -30,5 +31,4 @@ internal sealed class UiStrings
             ? string.Format(culture, this[workflowException.ResourceName], workflowException.Arguments)
             : this["GenericError"] + Environment.NewLine + Environment.NewLine + exception.Message;
     }
-
 }

@@ -1,41 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Add" xml:space="preserve"><value>Adicionar</value></data>
-  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
-  <data name="Create" xml:space="preserve"><value>Criar</value></data>
-  <data name="Import" xml:space="preserve"><value>Importar YAML...</value></data>
-  <data name="Remove" xml:space="preserve"><value>Remover</value></data>
-  <data name="Save" xml:space="preserve"><value>Salvar</value></data>
-  <data name="AddWorkflowTitle" xml:space="preserve"><value>Adicionar fluxo de trabalho do GitHub</value></data>
-  <data name="OpenRepository" xml:space="preserve"><value>Abrir repositório do GitHub</value></data>
-  <data name="TemplatesTitle" xml:space="preserve"><value>Modelos de fluxos de trabalho do GitHub</value></data>
-  <data name="ExtensionTitle" xml:space="preserve"><value>Fluxos de trabalho do GitHub</value></data>
-  <data name="WorkflowTemplate" xml:space="preserve"><value>Modelo de fluxo de trabalho</value></data>
-  <data name="TemplateName" xml:space="preserve"><value>Nome do modelo</value></data>
-  <data name="WorkflowFileName" xml:space="preserve"><value>Nome do arquivo de fluxo de trabalho</value></data>
-  <data name="YamlHelp" xml:space="preserve"><value>Modelo YAML (use {{parameter_name}} para valores dinâmicos)</value></data>
-  <data name="YamlFiles" xml:space="preserve"><value>Arquivos YAML</value></data>
-  <data name="RequiredParameters" xml:space="preserve"><value>Insira um valor para cada parâmetro do modelo.</value></data>
-  <data name="NewWorkflow" xml:space="preserve"><value>Novo fluxo de trabalho</value></data>
-  <data name="GenericError" xml:space="preserve"><value>Ocorreu um erro.</value></data>
-  <data name="OpenSolution" xml:space="preserve"><value>Primeiro, abra uma solução salva.</value></data>
-  <data name="OriginNotGitHub" xml:space="preserve"><value>O repositório remoto origin não é um repositório do GitHub.</value></data>
-  <data name="InvalidRepositoryPath" xml:space="preserve"><value>O caminho do repositório do GitHub é inválido.</value></data>
-  <data name="GitTimeout" xml:space="preserve"><value>O Git não respondeu em cinco segundos.</value></data>
-  <data name="TemplateRequired" xml:space="preserve"><value>Cada modelo precisa de um nome e conteúdo YAML.</value></data>
-  <data name="UniqueTemplateNames" xml:space="preserve"><value>Os nomes dos modelos devem ser exclusivos.</value></data>
-  <data name="InvalidWorkflowFileName" xml:space="preserve"><value>O nome do arquivo de fluxo de trabalho deve ser simples e terminar em .yml ou .yaml.</value></data>
-  <data name="UnresolvedParameter" xml:space="preserve"><value>O modelo contém um parâmetro não resolvido.</value></data>
-  <data name="WorkflowAlreadyExists" xml:space="preserve"><value>O fluxo de trabalho já existe: {0}</value></data>
-  <data name="ParameterDefaults" xml:space="preserve"><value>Valores padrão dos parâmetros</value></data>
-  <data name="DefaultsHelp" xml:space="preserve"><value>Insira um valor fixo ou selecione uma variável. É possível combinar variáveis com nomes de arquivos. As variáveis de projeto se referem ao projeto selecionado. Os caminhos do projeto e da solução são relativos ao repositório.</value></data>
-  <data name="Parameter" xml:space="preserve"><value>Parâmetro</value></data>
-  <data name="DefaultValue" xml:space="preserve"><value>Valor padrão</value></data>
-  <data name="NoParameters" xml:space="preserve"><value>Nenhum parâmetro carregado. Selecione Gerar parâmetros após editar o modelo YAML.</value></data>
-  <data name="GenerateParameters" xml:space="preserve"><value>Gerar parâmetros</value></data>
-  <data name="GenerateParametersHelp" xml:space="preserve"><value>Selecione Gerar parâmetros após editar o modelo YAML.</value></data>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Add" xml:space="preserve"><value>Adicionar</value></data>
+	<data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+	<data name="Create" xml:space="preserve"><value>Criar</value></data>
+	<data name="Import" xml:space="preserve"><value>Importar YAML...</value></data>
+	<data name="Remove" xml:space="preserve"><value>Remover</value></data>
+	<data name="Save" xml:space="preserve"><value>Salvar</value></data>
+	<data name="AddWorkflowTitle" xml:space="preserve"><value>Adicionar fluxo de trabalho do GitHub</value></data>
+	<data name="OpenRepository" xml:space="preserve"><value>Abrir repositório do GitHub</value></data>
+	<data name="TemplatesTitle" xml:space="preserve"><value>Modelos de fluxos de trabalho do GitHub</value></data>
+	<data name="ExtensionTitle" xml:space="preserve"><value>Fluxos de trabalho do GitHub</value></data>
+	<data name="WorkflowTemplate" xml:space="preserve"><value>Modelo de fluxo de trabalho</value></data>
+	<data name="TemplateName" xml:space="preserve"><value>Nome do modelo</value></data>
+	<data name="WorkflowFileName" xml:space="preserve"><value>Nome do arquivo de fluxo de trabalho</value></data>
+	<data name="YamlHelp" xml:space="preserve"><value>Modelo YAML (use {{parameter_name}} para valores dinâmicos)</value></data>
+	<data name="YamlFiles" xml:space="preserve"><value>Arquivos YAML</value></data>
+	<data name="RequiredParameters" xml:space="preserve"><value>Insira um valor para cada parâmetro do modelo.</value></data>
+	<data name="NewWorkflow" xml:space="preserve"><value>Novo fluxo de trabalho</value></data>
+	<data name="GenericError" xml:space="preserve"><value>Ocorreu um erro.</value></data>
+	<data name="OpenSolution" xml:space="preserve"><value>Primeiro, abra uma solução salva.</value></data>
+	<data name="OriginNotGitHub" xml:space="preserve"><value>O repositório remoto origin não é um repositório do GitHub.</value></data>
+	<data name="InvalidRepositoryPath" xml:space="preserve"><value>O caminho do repositório do GitHub é inválido.</value></data>
+	<data name="GitTimeout" xml:space="preserve"><value>O Git não respondeu em cinco segundos.</value></data>
+	<data name="TemplateRequired" xml:space="preserve"><value>Cada modelo precisa de um nome e conteúdo YAML.</value></data>
+	<data name="UniqueTemplateNames" xml:space="preserve"><value>Os nomes dos modelos devem ser exclusivos.</value></data>
+	<data name="InvalidWorkflowFileName" xml:space="preserve"><value>O nome do arquivo de fluxo de trabalho deve ser simples e terminar em .yml ou .yaml.</value></data>
+	<data name="UnresolvedParameter" xml:space="preserve"><value>O modelo contém um parâmetro não resolvido.</value></data>
+	<data name="WorkflowAlreadyExists" xml:space="preserve"><value>O fluxo de trabalho já existe: {0}</value></data>
+	<data name="ParameterDefaults" xml:space="preserve"><value>Valores padrão dos parâmetros</value></data>
+	<data name="DefaultsHelp" xml:space="preserve"><value>Insira um valor fixo ou selecione uma variável. É possível combinar variáveis com nomes de arquivos. As variáveis de projeto se referem ao projeto selecionado. Os caminhos do projeto e da solução são relativos ao repositório.</value></data>
+	<data name="Parameter" xml:space="preserve"><value>Parâmetro</value></data>
+	<data name="DefaultValue" xml:space="preserve"><value>Valor padrão</value></data>
+	<data name="NoParameters" xml:space="preserve"><value>Nenhum parâmetro carregado. Selecione Gerar parâmetros após editar o modelo YAML.</value></data>
+	<data name="GenerateParameters" xml:space="preserve"><value>Gerar parâmetros</value></data>
+	<data name="GenerateParametersHelp" xml:space="preserve"><value>Selecione Gerar parâmetros após editar o modelo YAML.</value></data>
 </root>

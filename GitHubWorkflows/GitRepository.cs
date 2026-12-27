@@ -24,7 +24,7 @@ internal static class GitRepository
         }
 
         if (string.Equals(Path.GetFullPath(directory), Path.GetFullPath(solutionDirectory),
-            StringComparison.OrdinalIgnoreCase))
+                StringComparison.OrdinalIgnoreCase))
         {
             return solutionDirectory;
         }
@@ -64,7 +64,10 @@ internal static class GitRepository
         return new("https://github.com/" + path);
     }
 
-    private static string FindRoot(string directory) => RunGit(directory, "rev-parse --show-toplevel", true);
+    private static string FindRoot(string directory)
+    {
+        return RunGit(directory, "rev-parse --show-toplevel", true);
+    }
 
     private static string RunGit(string directory, string arguments, bool allowMissingRepository = false)
     {
@@ -91,6 +94,7 @@ internal static class GitRepository
         if (!process.WaitForExit(5000))
         {
             process.Kill();
+
             throw new WorkflowException("GitTimeout", "Git did not respond within five seconds.");
         }
 

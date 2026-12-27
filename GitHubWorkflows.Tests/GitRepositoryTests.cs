@@ -19,9 +19,11 @@ public sealed class GitRepositoryTests
         try
         {
             string root = GitRepository.FindWorkflowRoot(projectDirectory, solutionDirectory);
-            WorkflowTemplate template = new() { Name = "Build", FileName = "main.yml", Content = "name: Build" };
-            string path = TemplateStore.Write(root, template, new());
-            Dictionary<string, string> context = WorkflowContext.Create(root, Path.Combine(projectDirectory, "Application.csproj"),
+            WorkflowTemplate template = new() {Name = "Build", FileName = "main.yml", Content = "name: Build"};
+            string path = TemplateStore.Write(root, template, []);
+
+            Dictionary<string, string> context = WorkflowContext.Create(root,
+                Path.Combine(projectDirectory, "Application.csproj"),
                 Path.Combine(solutionDirectory, "Example.sln"));
 
             Assert.Multiple(() =>
@@ -52,9 +54,7 @@ public sealed class GitRepositoryTests
         {
             ProcessStartInfo startInfo = new("git", "init --quiet")
             {
-                WorkingDirectory = repositoryDirectory,
-                UseShellExecute = false,
-                CreateNoWindow = true
+                WorkingDirectory = repositoryDirectory, UseShellExecute = false, CreateNoWindow = true
             };
 
             using (Process process = Process.Start(startInfo))

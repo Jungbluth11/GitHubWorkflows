@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Serialization;
@@ -50,18 +49,24 @@ public sealed class WorkflowDefaultsTests
     public void DefaultsSurviveSerializationAndOldTemplatesRemainCompatible()
     {
         XmlSerializer serializer = new(typeof(WorkflowTemplate));
+
         WorkflowTemplate template = new()
         {
-            Name = "Build", FileName = "main.yml", Content = "name: {{name}}",
-            ParameterDefaults = new() {new() {Name = "name", Value = "${projectName}"}}
+            Name = "Build",
+            FileName = "main.yml",
+            Content = "name: {{name}}",
+            ParameterDefaults = [new() {Name = "name", Value = "${projectName}"}]
         };
 
         using StringWriter writer = new();
         serializer.Serialize(writer, template);
         using StringReader reader = new(writer.ToString());
-        WorkflowTemplate restored = (WorkflowTemplate) serializer.Deserialize(reader);
-        using StringReader oldReader = new("<WorkflowTemplate><Name>Old</Name><Content>name: Old</Content><FileName>old.yml</FileName></WorkflowTemplate>");
-        WorkflowTemplate old = (WorkflowTemplate) serializer.Deserialize(oldReader);
+        WorkflowTemplate restored = (WorkflowTemplate)serializer.Deserialize(reader);
+
+        using StringReader oldReader = new(
+            "<WorkflowTemplate><Name>Old</Name><Content>name: Old</Content><FileName>old.yml</FileName></WorkflowTemplate>");
+
+        WorkflowTemplate old = (WorkflowTemplate)serializer.Deserialize(oldReader);
 
         Assert.Multiple(() =>
         {
@@ -78,16 +83,11 @@ public sealed class WorkflowDefaultsTests
     [TestCase("${solutionName}/build", "")]
     public void ResolveDefaultUsesConfiguredExpression(string expression, string expected)
     {
-        WorkflowTemplate template = new()
-        {
-            ParameterDefaults = new() {new() {Name = "custom", Value = expression}}
-        };
+        WorkflowTemplate template = new() {ParameterDefaults = [new() {Name = "custom", Value = expression}]};
 
         Dictionary<string, string> context = new()
         {
-            ["projectName"] = "Application",
-            ["projectDirectory"] = "App",
-            ["solutionName"] = ""
+            ["projectName"] = "Application", ["projectDirectory"] = "App", ["solutionName"] = ""
         };
 
         Assert.Multiple(() =>

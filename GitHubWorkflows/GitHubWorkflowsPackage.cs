@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -16,6 +17,7 @@ using Microsoft.VisualStudio.Imaging.Interop;
 using Microsoft.VisualStudio.PlatformUI;
 using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Shell.Interop;
+using Process = System.Diagnostics.Process;
 using Task = System.Threading.Tasks.Task;
 
 namespace GitHubWorkflows;
@@ -29,8 +31,8 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
 {
     private static readonly Guid CommandSet = new("C4F1CFD8-D2CE-4F47-B135-2C479AEAB513");
 
-    private IImageHandle darkIcon;
     private DTE dte;
+    private IImageHandle darkIcon;
     private IImageHandle lightIcon;
 
     protected override async Task InitializeAsync(CancellationToken cancellationToken, IProgress<ServiceProgressData> progress)
@@ -47,9 +49,10 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
         AddCommand(service, 0x0101, OpenRepository, strings["OpenRepository"]);
         AddCommand(service, 0x0102, ShowSettings, strings["TemplatesTitle"] + "...");
 
-        IVsUIShell shell = (IVsUIShell) await GetServiceAsync(typeof(SVsUIShell));
+        IVsUIShell shell = (IVsUIShell)await GetServiceAsync(typeof(SVsUIShell));
         await JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
-        _ = Dispatcher.CurrentDispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle,
+
+        _ = Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,
             new Action(() =>
             {
                 ThreadHelper.ThrowIfNotOnUIThread();
@@ -57,9 +60,36 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
             }));
     }
 
+    private static bool IsSolutionFolder(Project project, string name)
+    {
+        ThreadHelper.ThrowIfNotOnUIThread();
+
+        return project != null
+               && string.Equals(project.Kind, ProjectKinds.vsProjectKindSolutionFolder, StringComparison.OrdinalIgnoreCase)
+               && string.Equals(project.Name, name, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static IImageHandle LoadMenuIcon(string fileName)
+    {
+        ThreadHelper.ThrowIfNotOnUIThread();
+        ImageLibrary library = ImageLibrary.Default;
+
+        if (library == null)
+        {
+            return null;
+        }
+
+        using Stream stream =
+            typeof(GitHubWorkflowsPackage).Assembly.GetManifestResourceStream("GitHubWorkflows.Resources." + fileName);
+
+        BitmapFrame image = BitmapFrame.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+
+        return library.AddCustomImage(image, false);
+    }
+
     private void AddCommand(OleMenuCommandService service, int id, Action action, string text)
     {
-        OleMenuCommand command = new((_, _) => Execute(action), new CommandID(CommandSet, id)) { Text = text };
+        OleMenuCommand command = new((_, _) => Execute(action), new(CommandSet, id)) {Text = text};
 
         command.BeforeQueryStatus += (_, _) =>
         {
@@ -110,7 +140,7 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
     private void AddWorkflowToSolution(string path)
     {
         ThreadHelper.ThrowIfNotOnUIThread();
-        Solution2 solution = (Solution2) dte.Solution;
+        Solution2 solution = (Solution2)dte.Solution;
 
         if (!solution.IsOpen)
         {
@@ -143,7 +173,7 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
             }
         }
 
-        workflowsFolder ??= ((SolutionFolder) githubFolder.Object).AddSolutionFolder("workflows");
+        workflowsFolder ??= ((SolutionFolder)githubFolder.Object).AddSolutionFolder("workflows");
 
         foreach (ProjectItem item in workflowsFolder.ProjectItems)
         {
@@ -173,6 +203,7 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
         catch (Exception exception)
         {
             UiStrings strings = new(dte.LocaleID);
+
             VsShellUtilities.ShowMessageBox(this, strings.ErrorMessage(exception), strings["ExtensionTitle"],
                 OLEMSGICON.OLEMSGICON_CRITICAL, OLEMSGBUTTON.OLEMSGBUTTON_OK, OLEMSGDEFBUTTON.OLEMSGDEFBUTTON_FIRST);
         }
@@ -189,6 +220,7 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
         }
 
         string solution = dte.Solution.FullName;
+
         if (string.IsNullOrWhiteSpace(solution))
         {
             throw new WorkflowException("OpenSolution", "Open a saved solution first.");
@@ -204,6 +236,7 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
         if (dte.SelectedItems.Count == 1)
         {
             Project project = dte.SelectedItems.Item(1).Project;
+
             if (project != null && File.Exists(project.FullName))
             {
                 return project.FullName;
@@ -213,36 +246,28 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
         return null;
     }
 
-    private static bool IsSolutionFolder(Project project, string name)
-    {
-        ThreadHelper.ThrowIfNotOnUIThread();
-
-        return project != null
-            && string.Equals(project.Kind, ProjectKinds.vsProjectKindSolutionFolder, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(project.Name, name, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static IImageHandle LoadMenuIcon(string fileName)
-    {
-        ThreadHelper.ThrowIfNotOnUIThread();
-        ImageLibrary library = ImageLibrary.Default;
-
-        if (library == null)
-        {
-            return null;
-        }
-
-        using Stream stream = typeof(GitHubWorkflowsPackage).Assembly.GetManifestResourceStream("GitHubWorkflows.Resources." + fileName);
-        BitmapFrame image = BitmapFrame.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
-
-        return library.AddCustomImage(image, canTheme: false);
-    }
-
     private void OpenRepository()
     {
         string directory = GetDirectory();
         Uri uri = GitRepository.GetGitHubUri(directory);
-        System.Diagnostics.Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(uri.AbsoluteUri) {UseShellExecute = true});
+    }
+
+    private void SetMenuIcon(OleMenuCommand command)
+    {
+        ThreadHelper.ThrowIfNotOnUIThread();
+
+        Color background = VSColorTheme.GetThemedColor(
+            EnvironmentColors.CommandBarMenuBackgroundGradientBeginColorKey);
+
+        IImageHandle icon = background.GetBrightness() < 0.5f
+            ? darkIcon ??= LoadMenuIcon("menu-icon.theme-dark.png")
+            : lightIcon ??= LoadMenuIcon("menu-icon.theme-light.png");
+
+        if (icon != null)
+        {
+            command.ImageMoniker = icon.Moniker;
+        }
     }
 
     private DialogResult ShowModalDialog(Form dialog)
@@ -262,22 +287,6 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
         }
     }
 
-    private void SetMenuIcon(OleMenuCommand command)
-    {
-        ThreadHelper.ThrowIfNotOnUIThread();
-        System.Drawing.Color background = VSColorTheme.GetThemedColor(
-            EnvironmentColors.CommandBarMenuBackgroundGradientBeginColorKey);
-
-        IImageHandle icon = background.GetBrightness() < 0.5f
-            ? darkIcon ??= LoadMenuIcon("menu-icon.theme-dark.png")
-            : lightIcon ??= LoadMenuIcon("menu-icon.theme-light.png");
-
-        if (icon != null)
-        {
-            command.ImageMoniker = icon.Moniker;
-        }
-    }
-
     private void ShowSettings()
     {
         ThreadHelper.ThrowIfNotOnUIThread();
@@ -288,12 +297,11 @@ public sealed class GitHubWorkflowsPackage : AsyncPackage
 
     private sealed class DialogOwner : IWin32Window
     {
-        public IntPtr Handle { get; }
-
         internal DialogOwner(IntPtr handle)
         {
             Handle = handle;
         }
+
+        public IntPtr Handle { get; }
     }
 }
-
